@@ -1,0 +1,302 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+
+:root {
+
+    /* CORES */
+
+    --cor-fundo-pagina: #E8F1FD;
+    --cor-fundo-barra: #ffffff;
+    --cor-fundo-conteudo: #f8f9fa;
+    --cor-fundo-hover: #F6F8FA; 
+
+    --cor-texto-principal: #000000;
+    --cor-texto-secundario: #5f6368;
+
+    --cor-primaria: #548fe8;
+    --cor-primaria-bootstrap: #4d6df3;
+    --cor-borda: #dbe3ef;
+    --cor-card-ativo: #f5f8ff;
+    --sombra-card: 0 2px 8px rgba(0, 0, 0, 0.04);
+
+
+    --raio-card: 1rem;
+    --raio-mapa: 12px; 
+
+/* FONTE */
+
+    --fonte-principal: 'Poppins', sans-serif; 
+
+}
+
+/* PERSONALIZAÇÃO GERAL */
+
+body {
+    min-height: 100vh;
+    background-color: var(--cor-fundo-pagina);
+    
+}
+
+/* BARRA DE NAVEGAÇÃO */
+
+.barra-navegacao {
+    background-color: var(--cor-fundo-barra);
+}
+
+.barra-navegacao-logo {
+    height: 40px;
+    margin: 4px;
+}
+
+.menu-lateral {
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    overflow-y: auto;
+}
+
+/* LINKS DO MENU */
+
+.nav-link {
+    color: var(--cor-texto-principal);
+    border-radius: 8px;
+    margin-bottom: 6px;
+}
+
+.nav-link:hover {
+    background-color: var(--cor-fundo-hover); 
+}
+
+/* CONTEÚDO PRINCIPAL */
+
+.conteudo-principal {
+    background-color: var(--cor-fundo-conteudo); 
+}
+
+.conteudo-principal-apresentacao {
+    margin-bottom: 1.5rem;
+}
+
+.conteudo-principal-cards {
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+}
+
+/* CARD GERAL */
+
+.card-geral {
+    width: 100%;
+    min-height: 360px; 
+
+}
+
+/* CARD DE CONSULTAS */
+
+.card-consulta-informacoes {
+    gap: 1rem;
+}
+
+.card-consulta-maps {
+    white-space: nowrap;
+}
+
+.card-consulta-status {
+    margin-bottom: 1rem;
+}
+
+.card-consulta-status-texto {
+    margin-bottom: 0;
+}
+
+.card-consulta-mapa {
+    width: 100%;
+    margin-bottom: 1rem;
+}
+
+.card-consulta-mapa-frame {
+    width: 100%;
+    height: 160px;
+    border: 0;
+    border-radius: var(--raio-mapa);
+}
+
+.card-consulta-progresso-texto p {
+    margin-bottom: 0.25rem;
+}
+
+.card-consulta-progresso-barra {
+    height: 6px; 
+}
+
+.card-consulta-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+/* CARD CARE POINTS */
+
+.card-geral-cabecalho {
+    gap: 1rem;
+}
+
+.card-geral-info {
+    min-width: 0;
+}
+
+.card-geral-icone {
+    width: 56px;
+    height: 56px;
+}
+
+.card-geral-titulo {
+    color: var(--cor-primaria); 
+    font-weight: 700;
+}
+
+.card-geral-subtitulo {
+    color: var(--cor-texto-secundario);
+}
+
+.card-geral-pontos {
+    white-space: nowrap;
+}
+
+.card-geral-pontos-numero {
+    font-weight: 700;
+}
+
+.card-geral-pontos-sigla {
+    font-weight: 600;
+}
+
+.card-geral-lista-historico {
+    max-height: 210px;
+}
+
+/* PÁGINA CARE POINTS */
+
+.care-points-pagina {
+    max-width: 1300px;
+}
+
+.care-points-topo {
+    margin-bottom: 1rem;
+}
+
+.care-points-card {
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio-card);
+    box-shadow: var(--sombra-card);
+}
+
+.care-points-icone {
+    width: 56px;
+    height: 56px;
+}
+
+.care-points-barra-progresso {
+    height: 8px;
+}
+
+.care-points-abas .nav-link {
+    color: var(--cor-primaria-bootstrap); 
+    font-weight: 500; 
+    margin-bottom: 0;
+
+}
+
+.care-points-abas .nav-link.active {
+    font-weight: 600;
+}
+
+.care-points-historico-lista {
+    max-height: 420px;
+}
+
+.care-points-beneficio-card {
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio-card);
+}
+
+.care-points-beneficio-card-ativo {
+    border: 2px solid var(--cor-primaria-bootstrap);
+    background-color: var(--cor-card-ativo);
+}
+
+.care-points-beneficio-titulo {
+    color: var(--cor-primaria-bootstrap);
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.care-points-beneficio-texto {
+    color: var(--cor-texto-secundario);
+}
+
+/* PÁGINA AGENDA */
+
+.agenda-tabela-calendario td,
+.agenda-tabela-calendario th {
+    height: 45px;
+    vertical-align: middle;
+}
+
+.card-agenda-resumo {
+    min-height: auto;
+}
+
+.card-agenda-resumo .card-body {
+    padding: 1.25rem;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 576px) {
+    .conteudo-principal {
+        padding: 1rem;
+    }
+
+    .card-geral {
+        min-height: auto;
+    }
+
+    .card-geral-cabecalho {
+        align-items: flex-start !important;
+    }
+
+    .card-geral-icone {
+        width: 48px;
+        height: 48px;
+    }
+
+    .card-geral-titulo {
+        font-size: 1.2rem;
+    }
+
+    .card-geral-subtitulo {
+        font-size: 0.95rem;
+    }
+
+    .card-consulta-informacoes {
+        flex-direction: column;
+    }
+
+    .card-consulta-maps {
+        width: fit-content;
+    }
+}
+
+/* RESPONSIVIDADE - PAGINA CARE POINTS */
+
+@media (max-width: 768px) {
+    .care-points-icone {
+        width: 48px;
+        height: 48px;
+    }
+
+    .care-points-historico-lista {
+        max-height: 360px;
+    }
+}

@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <!-- CSS BOOTSTRAP -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+
+    <!-- BOOTSTRAP ICONS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+    <!-- CSS PRÓPRIO -->
+    <link rel="stylesheet" href="../css/styles.css">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Care Plus - Care Points</title>
+</head>
+
+<body>
+
+    <!-- barra mobile -->
+    <nav class="barra-navegacao navbar d-md-none">
+        <div class="container-fluid">
+
+            <a class="navbar-brand" href="../../index.html">
+                <img class="barra-navegacao-logo" src="../imagens/logo_CarePlus.png" alt="logo Care Plus">
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuMobile"
+                aria-controls="menuMobile" aria-expanded="false" aria-label="Abrir menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="menuMobile">
+                <ul class="navbar-nav mt-3"> 
+
+                    <li class="nav-item">
+                        <a href="../../index.html" class="nav-link">Home</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="./care-points.html" class="nav-link active" aria-current="page">Care Points</a>
+                    </li>
+
+                    <li class="nav-item" >
+                        <a href="./agenda.html" class="nav-link">Agenda</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="./consultas.html" class="nav-link">Consultas</a>
+                    </li>
+
+                    <!-- DROPDOWN PACIENTE -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="pacienteDropdownMobile" role="button"
+                            data-bs-toggle="dropdown" aria-expanded="false"> 
+                            João Matheus
+                        </a>
+
+                        <ul class="barra-navegacao dropdown-menu" aria-labelledby="pacienteDropdownMobile">
+                            <li><a class="dropdown-item" href="#">Configurações</a></li>
+                            <li><a class="dropdown-item" href="#">Meu perfil</a></li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li><a class="dropdown-item" href="#">Sair</a> </li>
+                        </ul>
+                    </li>
+
+                </ul>
+            </div>
+
+        </div>
+    </nav>
+
+
+    <!-- versão principal -->
+    <div class="d-flex">
+
+        <!-- barra desktop -->
+        <aside class="barra-navegacao menu-lateral d-none d-md-flex flex-column flex-shrink-0 p-3 border-end"
+            style="width: 280px;">
+
+            <a href="../../index.html" class="d-flex align-items-center mb-3 text-decoration-none">
+                <img class="barra-navegacao-logo" src="../imagens/logo_CarePlus.png" alt="logo Care Plus">
+            </a>
+
+            <hr>
+
+            <ul class="nav nav-pills flex-column mb-auto">
+
+                <li class="nav-item">
+                    <a href="../../index.html" class="nav-link">
+                        Home
+                    </a>
+                </li>
+
+                <li>
+                    <a href="./care-points.html" class="nav-link active" aria-current="page">
+                        Care Points
+                    </a>
+                </li>
+
+                <li>
+                    <a href="./agenda.html" class="nav-link">
+                        Agenda
+                    </a>
+                </li>
+
+                <li>
+                    <a href="./consultas.html" class="nav-link">
+                        Consultas
+                    </a>
+                </li>
+
+            </ul>
+
+            <hr>
+
+            <!-- DROPDOWN PACIENTE DESKTOP -->
+            <div class="dropdown">
+                <a href="#" class="nav-link d-flex align-items-center text-decoration-none dropdown-toggle"
+                    id="pacienteDropdownDesktop" data-bs-toggle="dropdown" aria-expanded="false">
+
+                    <img src="../imagens/perfil.jpg" alt="Foto de perfil" width="32" height="32"
+                        class="rounded-circle me-2">
+
+                    <strong>João Matheus</strong>
+
+                </a>
+
+                <ul class="barra-navegacao dropdown-menu text-small shadow" aria-labelledby="pacienteDropdownDesktop">
+                    <li><a class="dropdown-item" href="#">Configurações</a></li>
+                    <li><a class="dropdown-item" href="#">Meu perfil</a></li>
+                    <li>
+                        <hr class="dropdown-divider">
+                    </li>
+                    <li><a class="dropdown-item" href="#">Sair</a></li>
+                </ul>
+            </div>
+
+        </aside>
+
+
+        <!-- CONTEÚDO -->
+        <main class="conteudo-principal flex-grow-1 p-3 p-md-4">
+
+            <section class="conteudo-principal-cards">
+
+                <!-- TOPO DA PÁGINA -->
+                <div class="care-points-topo d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-3 mb-4">
+
+                    <div>
+                        <h1 class="mb-1">Care Points</h1>
+                        <p class="mb-0">Acompanhe seus pontos, histórico e benefícios dentro do Care Circle.</p>
+                    </div>
+
+                    <button type="button" class="btn btn-primary" data-bs-toggle="modal"
+                        data-bs-target="#modalComoGanhar">
+
+                        <i class="bi bi-info-circle"> </i> Como ganhar
+
+                    </button>
+
+                </div>
+
+
+        <!-- cards resumo -->
+                <div class="row g-4 mb-4">
+
+                    <div class="col-12 col-xl-8">
+                        <div class="card-geral card h-100">
+                            <div class="card-body">
+
+                                <div class="care-points-resumo d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+
+                                    <div class="care-points-resumo-info d-flex align-items-center gap-3">
+                                        <img class="care-points-icone" src="../imagens/icone_care_circle.png"
+                                            alt="ícone Care Points">
+
+                                        <div>
+                                            <h3 class="mb-1">234 Care Points</h3>
+                                            <p class="mb-0 text-muted">
+                                                Cada gesto de cuidado gera impacto para você e para o coletivo.
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <div class="care-points-resumo-status text-md-end">
+                                        <p class="mb-1 fw-semibold">Top 24%</p>
+                                        <span class="badge text-bg-primary rounded-pill px-3 py-2">Smart Care</span>
+                                    </div>
+
+                                </div>
+
+                                <div class="care-points-resumo-progresso mt-4">
+
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <span class="fw-semibold">Progresso para o próximo nível</span>
+                                        <span>58%</span>
+                                    </div>
+
+                                    <div class="care-points-barra-progresso progress" role="progressbar"
+                                        aria-label="Progresso para o próximo nível" aria-valuenow="58"
+                                        aria-valuemin="0" aria-valuemax="100">
+                                        <div class="progress-bar w-50"></div>
+                                    </div>
+
+                                    <p class="mb-0 mt-2 text-muted">
+                                        Faltam 168 CP para alcançar a categoria <strong>Prime Care</strong>.
+                                        <span class="text-muted">(valor aproximado)</span>
+                                    </p>
+
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="col-12 col-xl-4">
+                        <div class="card-geral card h-100">
+                            <div class="card-body">
+
+                                <h5 class="mb-3">Benefícios em destaque</h5>
+
+                                <ul class="list-group list-group-flush">
+                                    <li class="list-group-item px-0">
+                                        <strong>Acesso a conteúdos de autocuidado</strong><br>
+                                        <span class="text-muted">Disponível para todos os usuários.</span>
+                                    </li>
+
+                                    <li class="list-group-item px-0">
+                                        <strong>Canal exclusivo de melhorias</strong><br>
+                                        <span class="text-muted">Disponível para Smart Care.</span>
+                                    </li>
+
+                                    <li class="list-group-item px-0">
+                                        <strong>Prioridade em orientações</strong><br>
+                                        <span class="text-muted">Disponível a partir de Prime Care.</span>
+                                    </li>
+                                </ul>
+
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <!-- abas secundárias -->
+                <ul class="care-points-abas nav nav-tabs mb-3" id="carePointsTabs" role="tablist">
+
+                    <li class="nav-item" role="presentation">
+
+                        <button class="nav-link active" id="historico-tab" data-bs-toggle="tab"
+                            data-bs-target="#historico-pane" type="button" role="tab" aria-controls="historico-pane"
+                            aria-selected="true">
+                            Histórico dos pontos
+                        </button>
+
+                    </li>
+
+                    <li class="nav-item" role="presentation">
+
+                        <button class="nav-link" id="beneficios-tab" data-bs-toggle="tab"
+                            data-bs-target="#beneficios-pane" type="button" role="tab" aria-controls="beneficios-pane"
+                            aria-selected="false">
+                            Benefícios
+                        </button>
+
+                    </li>
+
+                </ul>
+
+
+                <div class="tab-content" id="carePointsTabsContent">
+
+                    <!-- HISTORICO -->
+                    <div class="tab-pane fade show active" id="historico-pane" role="tabpanel"
+                        aria-labelledby="historico-tab" tabindex="0">
+
+                        <div class="card-geral card h-100">
+                            <div class="card-body">
+
+                                <div class="care-points-historico-cabecalho d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                                    <h5 class="mb-0">Histórico recente</h5>
+                                    <span class="text-muted">Últimas movimentações</span>
+                                </div>
+
+                                <div class="care-points-historico-lista list-group overflow-auto">
+
+                                    <div class="list-group-item d-flex justify-content-between align-items-center flex-wrap gap-2">
+                                        <div>
+                                            <strong>Consulta confirmada</strong><br>
+                                            <small class="text-muted">12/05/2026 • Comparecimento à consulta</small>
+                                        </div>
+                                        <span class="badge text-bg-primary rounded-pill">+10 CP</span>
+                                    </div>
+
+                                    <div class="list-group-item d-flex justify-content-between align-items-center flex-wrap gap-2">
+                                        <div>
+                                            <strong>Sequência de cuidados</strong><br>
+                                            <small class="text-muted">10/05/2026 • Bônus por constância</small>
+                                        </div>
+                                        <span class="badge text-bg-primary rounded-pill">+5 CP</span>
+                                    </div>
+
+                                    <div class="list-group-item d-flex justify-content-between align-items-center flex-wrap gap-2">
+                                        <div>
+                                            <strong>Reagendamento antecipado</strong><br>
+                                            <small class="text-muted">08/05/2026 • Aviso com antecedência</small>
+                                        </div>
+                                        <span class="badge text-bg-primary rounded-pill">+8 CP</span>
+                                    </div>
+
+                                    <div class="list-group-item d-flex justify-content-between align-items-center flex-wrap gap-2">
+                                        <div>
+                                            <strong>Ação de autocuidado no Care Mode</strong><br>
+                                            <small class="text-muted">07/05/2026 • Reflexão diária concluída</small>
+                                        </div>
+                                        <span class="badge text-bg-primary rounded-pill">+3 CP</span>
+                                    </div>
+
+                                    <div class="list-group-item d-flex justify-content-between align-items-center flex-wrap gap-2">
+                                        <div>
+                                            <strong>Consulta confirmada</strong><br>
+                                            <small class="text-muted">04/05/2026 • Comparecimento à consulta</small>
+                                        </div>
+                                        <span class="badge text-bg-primary rounded-pill">+10 CP</span>
+                                    </div>
+
+                                    <div class="list-group-item d-flex justify-content-between align-items-center flex-wrap gap-2">
+                                        <div>
+                                            <strong>Reagendamento de última hora</strong><br>
+                                            <small class="text-muted">01/05/2026 • Alteração perto do horário</small>
+                                        </div>
+                                        <span class="badge text-bg-warning rounded-pill">+3 CP</span>
+                                    </div>
+
+                                    <div class="list-group-item d-flex justify-content-between align-items-center flex-wrap gap-2">
+                                        <div>
+                                            <strong>Não comparecimento</strong><br>
+                                            <small class="text-muted">27/04/2026 • Ausência sem aviso</small>
+                                        </div>
+                                        <span class="badge text-bg-danger rounded-pill">-10 CP</span>
+                                    </div>
+
+                                    <div class="list-group-item d-flex justify-content-between align-items-center flex-wrap gap-2">
+                                        <div>
+                                            <strong>Ação de autocuidado no Care Mode</strong><br>
+                                            <small class="text-muted">25/04/2026 • Meta diária cumprida</small>
+                                        </div>
+                                        <span class="badge text-bg-primary rounded-pill">+2 CP</span>
+                                    </div>
+
+                                    <div class="list-group-item d-flex justify-content-between align-items-center flex-wrap gap-2">
+                                        <div>
+                                            <strong>Check-in realizado</strong><br>
+                                            <small class="text-muted">22/04/2026 • Confirmação no aplicativo</small>
+                                        </div>
+
+                                        <span class="badge text-bg-primary rounded-pill">+6 CP</span>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- BENEFICIOS  -->
+
+                    <div class="tab-pane fade" id="beneficios-pane" role="tabpanel" aria-labelledby="beneficios-tab"
+                        tabindex="0">
+
+                        <div class="card-geral card h-100">
+                            <div class="card-body">
+
+                                <div class="care-points-beneficios-cabecalho d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+                                    <div>
+                                        <h5 class="mb-1">Categorias de benefícios</h5>
+                                        <p class="mb-0 text-muted">
+                                            Os benefícios evoluem conforme sua constância no Care Circle.
+                                        </p>
+                                    </div>
+
+                                    <span class="badge text-bg-primary rounded-pill px-3 py-2">
+                                        Seu nível: <strong>Smart Care</strong>
+                                    </span>
+                                </div>
+
+                                <div class="row g-3">
+
+                                    <div class="col-12 col-md-6 col-xl-4">
+                                        <div class="care-points-beneficio-card card h-100">
+                                            <div class="card-body">
+                                                <span class="badge text-bg-secondary mb-2">Geral</span>
+                                                <h6 class="care-points-beneficio-titulo">Start Care</h6>
+                                                <p class="care-points-beneficio-texto mb-0">
+                                                    Usuários iniciam sua jornada e pontuam conforme participam do Care
+                                                    Circle.
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-12 col-md-6 col-xl-4">
+                                        <div class="care-points-beneficio-card card h-100">
+                                            <div class="card-body">
+                                                <span class="badge text-bg-light border mb-2">Top 30%</span>
+                                                <h6 class="care-points-beneficio-titulo">Core Care</h6>
+                                                <p class="care-points-beneficio-texto mb-0">
+                                                    Acesso a materiais educativos e micro-hábitos para iniciar o ciclo
+                                                    de constância.
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-12 col-md-6 col-xl-4">
+                                        <div class="care-points-beneficio-card care-points-beneficio-card-ativo card h-100">
+                                            <div class="card-body">
+                                                <span class="badge text-bg-primary mb-2">Top 25%</span>
+                                                <h6 class="care-points-beneficio-titulo">Smart Care</h6>
+                                                <p class="care-points-beneficio-texto mb-0">
+                                                    Pode sugerir melhorias e participar de canais exclusivos de inovação
+                                                    em saúde.
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-12 col-md-6 col-xl-4">
+                                        <div class="care-points-beneficio-card card h-100">
+                                            <div class="card-body">
+                                                <span class="badge text-bg-light border mb-2">Top 10%</span>
+                                                <h6 class="care-points-beneficio-titulo">Prime Care</h6>
+                                                <p class="care-points-beneficio-texto mb-0">
+                                                    Acesso prioritário a especialistas em chat e canais de orientação.
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-12 col-md-6 col-xl-4">
+                                        <div class="care-points-beneficio-card card h-100">
+                                            <div class="card-body">
+                                                <span class="badge text-bg-warning mb-2">Top 5%</span>
+                                                <h6 class="care-points-beneficio-titulo">Master Care</h6>
+                                                <p class="care-points-beneficio-texto mb-0">
+                                                    Descontos e convites para eventos health, corridas, palestras e
+                                                    experiências de bem-estar.
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- POP-UP COMO GANHAR -->
+
+    <div class="modal fade" id="modalComoGanhar" tabindex="-1" aria-labelledby="modalComoGanharLabel"
+        aria-hidden="true">
+
+        <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalComoGanharLabel">Como ganhar Care Points</h5>
+
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                </div>
+
+                <div class="modal-body">
+
+                    <div class="mb-4">
+                        <h6 class="fw-bold">Como funciona</h6>
+                        <p class="mb-0">
+                            O Care Points reconhece atitudes de autocuidado, empatia e constância. Cada presença,
+                            reagendamento responsável ou ação no Care Mode fortalece sua jornada e gera pontos.
+                        </p>
+                    </div>
+
+
+                        <!-- tabela detalhes -->
+
+                    <div class="table-responsive">
+                        <table class="table table-bordered align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Situação</th>
+                                    <th>Ação do paciente</th>
+                                    <th>Pontuação / Efeito</th>
+                                    <th>Impacto</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <tr>
+                                    <td>✅ Comparecimento à consulta</td>
+                                    <td>Participa do atendimento no dia e horário agendado.</td>
+                                    <td><strong>+10 Care Points</strong></td>
+                                    <td>Reforça constância e comprometimento com o autocuidado.</td>
+                                </tr>
+
+                                <tr>
+                                    <td>♻️ Reagendamento com antecedência</td>
+                                    <td>Cancela com aviso e escolhe novo horário.</td>
+                                    <td><strong>+8 Care Points</strong></td>
+                                    <td>Mantém o ciclo de cuidado coletivo ativo.</td>
+                                </tr>
+
+                                <tr>
+                                    <td>⚠️ Reagendamento de última hora</td>
+                                    <td>Altera o horário muito próximo da consulta.</td>
+                                    <td><strong>+3 Care Points</strong></td>
+                                    <td>Mantém engajamento, mas com redução proporcional.</td>
+                                </tr>
+
+                                <tr>
+                                    <td>🚫 Não comparecimento</td>
+                                    <td>Falta sem reagendar ou avisar.</td>
+                                    <td><strong>-10 Care Points</strong></td>
+                                    <td>Interrompe o ciclo e reduz o nível de constância.</td>
+                                </tr>
+
+                                <tr>
+                                    <td>💬 Ações de autocuidado no Care Mode</td>
+                                    <td>Cumpre micro-ações e reflexões diárias.</td>
+                                    <td><strong>+2 a +5 Care Points</strong></td>
+                                    <td>Fortalece o hábito de presença e acompanhamento ativo.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="mt-4">
+                        <h6 class="fw-bold">Categorias de benefícios</h6>
+
+                        <ul class="mb-0">
+                            <li><strong>Start Care:</strong> entrada geral no programa.</li>
+                            <li><strong>Core Care:</strong> top 30%, com acesso a conteúdos e micro-hábitos.</li>
+                            <li><strong>Smart Care:</strong> top 25%, com participação em melhorias.</li>
+                            <li><strong>Prime Care:</strong> top 10%, com acesso prioritário.</li>
+                            <li><strong>Master Care:</strong> top 5%, com experiências e benefícios especiais.</li>
+                        </ul>
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        Fechar
+                    </button>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- JS PRÓPRIO -->
+    <script src="../js/script.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <!-- CSS BOOTSTRAP -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+
+    <!-- BOOTSTRAP ICONS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+    <!-- CSS PRÓPRIO -->
+    <link rel="stylesheet" href="../css/styles.css">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Care Plus - Agenda</title>
+</head>
+
+<body>
+
+    <!-- barra mobile -->
+    <nav class="barra-navegacao navbar d-md-none">
+        <div class="container-fluid">
+
+            <a class="navbar-brand" href="../../index.html">
+                <img class="barra-navegacao-logo" src="../imagens/logo_CarePlus.png" alt="logo Care Plus">
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuMobile"
+                aria-controls="menuMobile" aria-expanded="false" aria-label="Abrir menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="menuMobile">
+                <ul class="navbar-nav mt-3">
+
+                    <li class="nav-item">
+                        <a href="../../index.html" class="nav-link">Home</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="./care-points.html" class="nav-link">Care Points</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="./agenda.html" class="nav-link active" aria-current="page">Agenda</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="./consultas.html" class="nav-link">Consultas</a>
+                    </li>
+
+                    <!-- DROPDOWN PACIENTE -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="pacienteDropdownMobile" role="button"
+                            data-bs-toggle="dropdown" aria-expanded="false">
+                            João Matheus
+                        </a>
+
+                        <ul class="barra-navegacao dropdown-menu" aria-labelledby="pacienteDropdownMobile">
+                            <li><a class="dropdown-item" href="#">Configurações</a></li>
+                            <li><a class="dropdown-item" href="#">Meu perfil</a></li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li><a class="dropdown-item" href="#">Sair</a></li>
+                        </ul>
+                    </li>
+
+                </ul>
+            </div>
+
+        </div>
+    </nav>
+
+
+    <!-- versão principal -->
+
+    <div class="d-flex">
+
+        <!-- barra desktop -->
+        <aside class="barra-navegacao menu-lateral d-none d-md-flex flex-column flex-shrink-0 p-3 border-end"
+            style="width: 280px;">
+
+            <a href="../../index.html" class="d-flex align-items-center mb-3 text-decoration-none">
+                <img class="barra-navegacao-logo" src="../imagens/logo_CarePlus.png" alt="logo Care Plus">
+            </a>
+
+            <hr>
+
+            <ul class="nav nav-pills flex-column mb-auto">
+
+                <li class="nav-item">
+                    <a href="../../index.html" class="nav-link">
+                        Home
+                    </a>
+                </li>
+
+                <li>
+                    <a href="./care-points.html" class="nav-link">
+                        Care Points
+                    </a>
+                </li>
+
+                <li>
+                    <a href="./agenda.html" class="nav-link active" aria-current="page">
+                        Agenda
+                    </a>
+                </li>
+
+                <li>
+                    <a href="./consultas.html" class="nav-link">
+                        Consultas
+                    </a>
+                </li>
+
+            </ul>
+
+            <hr>
+
+            <!-- DROPDOWN PACIENTE DESKTOP -->
+            <div class="dropdown">
+                <a href="#" class="nav-link d-flex align-items-center text-decoration-none dropdown-toggle"
+                    id="pacienteDropdownDesktop" data-bs-toggle="dropdown" aria-expanded="false">
+
+                    <img src="../imagens/perfil.jpg" alt="Foto de perfil" width="32" height="32"
+                        class="rounded-circle me-2">
+
+                    <strong>João Matheus</strong>
+                </a>
+
+                <ul class="barra-navegacao dropdown-menu text-small shadow" aria-labelledby="pacienteDropdownDesktop">
+                    <li><a class="dropdown-item" href="#">Configurações</a></li> 
+                    <li><a class="dropdown-item" href="#">Meu perfil</a></li>
+                    <li>
+                        <hr class="dropdown-divider">
+                    </li>
+                    <li><a class="dropdown-item" href="#">Sair</a></li>
+                </ul>
+            </div>
+
+        </aside>
+
+
+        <!-- CONTEÚDO -->
+        <main class="conteudo-principal flex-grow-1 p-3 p-md-4">
+
+            <section class="conteudo-principal-cards">
+
+                <!-- TOPO -->
+                <div class="agenda-topo d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-3 mb-4">
+                    <div>
+                        <h1 class="mb-1">Agenda</h1>
+                        <p class="mb-0">Veja suas consultas agendadas e acompanhe os próximos cuidados.</p>
+                    </div>
+
+                    <button class="btn-nova-solicitacao btn btn-primary">
+                        <i class="bi bi-plus-circle"> </i> Nova solicitação
+                    </button>
+                </div>
+
+
+                <!-- CARDS GERAIS  -->
+                <div class="row g-4 mb-4">
+
+                    <div class="col-12 col-md-4">
+                        <div class="card-agenda-resumo card-geral card h-100">
+                            <div class="card-body"> 
+                                <h5 class="card-title">
+                                    <i class="bi bi-calendar-check"> </i> Próxima consulta
+                                </h5>
+
+                                <p class="card-text mb-0">15/05/2026 às 14:30</p>
+                                <p class="text-muted mb-0">Dentista - Dra. Ana Paula</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-md-4">
+                        <div class="card-agenda-resumo card-geral card h-100">
+                            <div class="card-body">
+                                <h5 class="card-title">
+                                    <i class="bi bi-check-circle"></i> Confirmadas
+                                </h5>
+
+                                <p class="card-text mb-0">2 consultas confirmadas</p>
+                                <p class="text-muted mb-0">1 pendente de confirmação</p>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-md-4">
+                        <div class="card-agenda-resumo card-geral card h-100">
+                            <div class="card-body">
+                                <h5 class="card-title">
+                                    <i class="bi bi-award"></i> Care Points
+                                </h5>
+
+                                <p class="card-text mb-0">+18 CP previstos</p>
+                                <p class="text-muted mb-0">Ao manter seus cuidados</p>
+
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <!-- TABELA MINHAS CONSULTAS -->
+                <div class="card-geral card mb-4">
+
+                    <div class="card-body">
+
+                        <div class="agenda-consultas-cabecalho d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                            <div>
+                                <h4 class="mb-0">Minhas consultas</h4>
+                                <p class="text-muted mb-0">Lista dos próximos agendamentos.</p>
+                            </div>
+                        </div>
+
+                        <div class="table-responsive">
+                            <table class="agenda-consultas-tabela table table-striped table-hover align-middle">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Data</th>
+                                        <th>Horário</th>
+                                        <th>Especialidade</th>
+                                        <th>Local</th>
+                                        <th>Status</th>
+                                        <th>Care Points</th>
+                                        <th>Ação</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+                                    <tr>
+                                        <td>15/05/2026</td>
+                                        <td>14:30</td>
+                                        <td>Dentista - Dra. Ana Paula</td>
+                                        <td>Clinic Brooklin</td>
+                                        <td>
+                                            <span class="badge text-bg-success">Confirmado</span>
+                                        </td>
+                                        <td>+10 CP</td> 
+                                        <td>
+                                            <button class="btn btn-outline-primary btn-sm" data-bs-toggle="modal"
+                                                data-bs-target="#modalAgenda1">
+                                                Detalhes
+                                            </button>
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>22/05/2026</td>
+                                        <td>09:00</td>
+                                        <td>Clínico geral - Dr. Roberto Lima</td>
+                                        <td>Clinic Brooklin</td>
+                                        <td>
+                                            <span class="badge text-bg-success">Confirmado</span>
+                                        </td>
+                                        <td>+8 CP</td> 
+                                        <td>
+                                            <button class="btn btn-outline-primary btn-sm" data-bs-toggle="modal"
+                                                data-bs-target="#modalAgenda2">
+                                                Detalhes
+                                            </button>
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>28/05/2026</td>
+                                        <td>11:20</td>
+                                        <td>Exame de rotina</td>
+                                        <td>Clinic Brooklin</td>
+                                        <td>
+                                            <span class="status-consulta badge text-bg-warning">Pendente</span>
+                                        </td>
+                                        <td>+0 CP</td>  
+                                        <td>
+                                            <button class="btn-confirmar-consulta btn btn-outline-primary btn-sm">
+                                                Confirmar
+                                            </button>
+                                        </td>
+                                    </tr>
+
+                                </tbody>
+                            </table>
+                        </div>
+
+                    </div>
+                </div>
+
+
+                <!-- CALENDARIO MENSAL -->
+
+                <div class="card-geral card">
+
+                    <div class="card-body">
+
+                        <div class="agenda-calendario-cabecalho d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                            <div>
+                                <h4 class="mb-0">Calendário do mês</h4>
+                                <p class="text-muted mb-0">Visão simples dos dias com consultas.</p>
+                            </div>
+
+                            <span class="badge text-bg-primary rounded-pill">Maio 2026</span>
+                        </div>
+
+                        <div class="table-responsive">
+                            <table class="agenda-tabela-calendario table table-bordered text-center">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Dom</th>
+                                        <th>Seg</th>
+                                        <th>Ter</th>
+                                        <th>Qua</th>
+                                        <th>Qui</th>
+                                        <th>Sex</th>
+                                        <th>Sáb</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+                                    <tr>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td>1</td>
+                                        <td>2</td>
+                                        <td>3</td>
+                                        <td>4</td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>5</td>
+                                        <td>6</td>
+                                        <td>7</td>
+                                        <td>8</td>
+                                        <td>9</td>
+                                        <td>10</td>
+                                        <td>11</td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>12</td>
+                                        <td>13</td>
+                                        <td>14</td>
+                                        <td class="table-primary fw-bold">15</td>
+                                        <td>16</td>
+                                        <td>17</td>
+                                        <td>18</td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>19</td>
+                                        <td>20</td>
+                                        <td>21</td>
+                                        <td class="table-primary fw-bold">22</td>
+                                        <td>23</td>
+                                        <td>24</td>
+                                        <td>25</td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>26</td>
+                                        <td>27</td>
+                                        <td class="table-warning fw-bold">28</td>
+                                        <td>29</td>
+                                        <td>30</td>
+                                        <td>31</td>
+                                        <td></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <p class="mb-0">
+                            <span class="badge text-bg-primary">Azul</span> consulta confirmada
+                            <span class="badge text-bg-warning ms-2">Amarelo</span> pendente
+                        </p>
+
+                    </div>
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- POP-UP DETALHES - AGENDA 1 -->
+    <div class="modal fade" id="modalAgenda1" tabindex="-1" aria-labelledby="modalAgenda1Label" aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalAgenda1Label">
+                        Detalhes da consulta
+                    </h5>
+
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                </div>
+
+                <div class="modal-body">
+                    <h6 class="fw-bold">Dentista - Dra. Ana Paula</h6>
+
+                    <p class="mb-1">
+                        <i class="bi bi-building"></i>
+                        Clinic Brooklin
+                    </p>
+
+                    <p class="mb-1">
+                        <i class="bi bi-calendar3"></i>
+                        15 de maio de 2026
+                    </p>
+
+                    <p class="mb-1">
+                        <i class="bi bi-clock"></i>
+                        14:30
+                    </p>
+
+                    <p class="mb-1">
+                        <i class="bi bi-check-circle"></i>
+                        Status: Confirmado
+                    </p>
+
+                    <hr>
+
+                    <p class="mb-0">
+                        Compareça com alguns minutos de antecedência. Caso não possa ir,
+                        reagende sua consulta para manter sua sequência de cuidados e seus Care Points.
+                    </p>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        Fechar
+                    </button>
+
+                    <a href="#" class="btn-cancelar btn btn-outline-danger">
+                        <i class="bi bi-x-circle"></i> Cancelar
+                    </a>
+
+                    <a href="#" class="btn-reagendar btn btn-outline-primary">
+                        <i class="bi bi-calendar3"></i> Reagendar
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- POP-UP DETALHES - AGENDA 2 -->
+    <div class="modal fade" id="modalAgenda2" tabindex="-1" aria-labelledby="modalAgenda2Label" aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalAgenda2Label">
+                        Detalhes da consulta
+                    </h5>
+
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                </div>
+
+                <div class="modal-body">
+                    <h6 class="fw-bold">Clínico geral - Dr. Roberto Lima</h6>
+
+                    <p class="mb-1">
+                        <i class="bi bi-building"></i>
+                        Clinic Brooklin
+                    </p>
+
+                    <p class="mb-1">
+                        <i class="bi bi-calendar3"></i>
+                        22 de maio de 2026
+                    </p>
+
+                    <p class="mb-1">
+                        <i class="bi bi-clock"></i>
+                        09:00
+                    </p>
+
+                    <p class="mb-1">
+                        <i class="bi bi-check-circle"></i>
+                        Status: Confirmado
+                    </p>
+
+                    <hr>
+
+                    <p class="mb-0">
+                        Compareça com alguns minutos de antecedência. Caso não possa ir,
+                        reagende sua consulta para manter sua sequência de cuidados e seus Care Points.
+                    </p>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        Fechar
+                    </button>
+
+                    <a href="#" class="btn-cancelar btn btn-outline-danger">
+                        <i class="bi bi-x-circle"></i> Cancelar
+                    </a>
+
+                    <a href="#" class="btn-reagendar btn btn-outline-primary">
+                        <i class="bi bi-calendar3"></i> Reagendar
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- JS PRÓPRIO -->
+    <script src="../js/script.js"></script>
+
+</body>
+
+</html>
